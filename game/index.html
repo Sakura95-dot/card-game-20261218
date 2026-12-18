@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Paper Moon Teahouse</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}
+body{background:#141a33;color:#f3e9d2;overflow:hidden}
+#wrap{width:1280px;height:800px;margin:0 auto;position:relative;background:radial-gradient(900px 500px at 50% -10%,#3a4470,#141a33 65%);overflow:hidden}
+.moon{position:absolute;right:110px;top:46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff8dc,#f2d98c 70%,#d9b45f);box-shadow:0 0 90px #f2d98c88}
+.moon:after{content:'';position:absolute;left:26px;top:20px;width:34px;height:34px;border-radius:50%;background:#e8cf8f88}
+h1{font-size:64px;letter-spacing:3px;text-align:center;padding-top:150px;text-shadow:0 4px 24px #000}
+.sub{text-align:center;font-size:22px;color:#d8c9a3;margin-top:12px}
+.btn{display:block;margin:34px auto;background:#b5462f;color:#fff;border:2px solid #f2d98c;padding:16px 44px;font-size:24px;border-radius:40px;cursor:pointer}
+.btn:hover{background:#cf5a3c}
+.how{width:760px;margin:10px auto;text-align:center;line-height:1.6;color:#cbbd97;font-size:17px}
+#game{display:none;height:100%;padding:18px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{background:#232b4d;border:1px solid #f2d98c66;border-radius:30px;padding:8px 18px;font-size:18px}
+#guest{display:flex;gap:22px;margin-top:14px;align-items:center}
+.face{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff8dc,#e9cf8d);position:relative;flex:none;box-shadow:0 0 40px #f2d98c55}
+.face i{position:absolute;width:12px;height:18px;background:#333;border-radius:50%;top:42px}.face i:first-child{left:32px}.face i:last-child{right:32px}
+.face b{position:absolute;left:38px;bottom:26px;width:34px;height:16px;border-bottom:4px solid #8a5a2b;border-radius:50%}
+#order{background:#f7ecd0;color:#3a2c18;border-radius:14px;padding:14px 20px;flex:1;box-shadow:0 8px 24px #0008}
+#order h2{font-size:24px}#order p{margin-top:5px;font-size:17px}
+.bar{height:14px;background:#0e1226;border-radius:8px;overflow:hidden;margin-top:6px}.bar div{height:100%;background:linear-gradient(90deg,#e8a13c,#f2d98c);transition:width .4s}
+#table{margin-top:16px;background:linear-gradient(#5a3a22,#402818);border:3px solid #8a5f36;border-radius:20px;min-height:170px;padding:16px;display:flex;gap:16px;align-items:center;box-shadow:inset 0 0 60px #0009}
+#table .empty{color:#d8c9a3;font-size:19px;margin:auto}
+.card{width:128px;height:178px;border-radius:14px;padding:12px;cursor:pointer;position:relative;flex:none;box-shadow:0 10px 22px #000a;transition:transform .15s;color:#2e2113}
+.card:hover{transform:translateY(-14px) rotate(-1deg)}
+.card .cost{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:#274b73;color:#fff;text-align:center;line-height:34px;font-weight:bold;font-size:19px}
+.card .val{position:absolute;top:8px;right:12px;font-size:26px;font-weight:bold}
+.card .art{font-size:58px;text-align:center;margin-top:36px}
+.card h3{text-align:center;font-size:19px;margin-top:6px}
+.card p{text-align:center;font-size:13px;margin-top:4px;line-height:1.35}
+.floral{background:linear-gradient(#ffe3ec,#f7b8cc)}.smoky{background:linear-gradient(#e8e0d0,#b8a888)}
+.sweet{background:linear-gradient(#fff0c0,#f2cf7a)}.bitter{background:linear-gradient(#dff0d8,#9fc48f)}
+.tool{background:linear-gradient(#d8e8f8,#9ab8d8)}.storm{background:linear-gradient(#c8cce0,#6a7090);color:#fff}
+#hand{display:flex;gap:16px;justify-content:center;margin-top:12px;min-height:190px}
+#msg{text-align:center;font-size:20px;min-height:28px;color:#f2d98c;margin-top:8px}
+.opp{display:flex;gap:8px}.opp div{width:52px;height:76px;border-radius:8px;background:repeating-linear-gradient(45deg,#2a3560,#2a3560 8px,#f2d98c 8px,#f2d98c 10px);border:2px solid #f2d98c}
+#end{display:none;text-align:center;padding-top:170px}
+#end h1{padding:0}.stars{font-size:64px;color:#f2d98c;letter-spacing:14px;margin:22px}
+kbd{background:#333;border-radius:4px;padding:1px 7px}
+</style></head><body><div id="wrap"><div class="moon"></div>
+<section id="title"><h1>Paper Moon Teahouse</h1><p class="sub">纸月茶馆 · a card duel with the Moon herself</p>
+<button class="btn" onclick="start()">Open the Teahouse ▸</button>
+<p class="how">You are the night tea-master. Each night the Moon orders a flavour — <b>Floral, Smoky, Sweet or Bitter</b>. Spend <b>Water Heat</b> to play tea, pastry and tool cards from your hand, chain the same flavour for combo bonuses, and fill her Satisfaction before your Stamina runs out. She answers with Night Wind and Cold Rain. Survive <b>three nights</b>.<br>Click a card or press <kbd>1</kbd>–<kbd>5</kbd> · <kbd>E</kbd> end turn · <kbd>D</kbd> discard &amp; redraw</p></section>
+<section id="game">
+<div class="top"><span class="pill" id="night">Night 1 / 3</span><span class="pill" id="score">Score 0</span><span class="pill" id="heat">🔥 Water Heat 3</span><span class="pill" id="stam">Stamina ❤❤❤❤❤</span><div class="opp" id="opp"></div></div>
+<div id="guest"><div class="face"><i></i><i></i><b></b></div>
+<div id="order"><h2 id="orderTitle">The Moon orders: Floral</h2><p id="orderText"></p><div class="bar"><div id="satBar" style="width:0%"></div></div><p id="satText"></p></div></div>
+<div id="table"><span class="empty">— your tea tray is empty, play a card —</span></div>
+<div id="msg"></div><div id="hand"></div>
+<div style="text-align:center"><button class="btn" style="display:inline-block;margin:6px" onclick="endTurn()">End Turn (E)</button>
+<button class="btn" style="display:inline-block;margin:6px;background:#274b73" onclick="discard()">Discard &amp; Redraw (D)</button></div>
+</section>
+<section id="end"><h1 id="endTitle"></h1><div class="stars" id="stars"></div><p class="sub" id="endText"></p>
+<button class="btn" onclick="location.reload()">Play Again</button></section>
+</div>
+<script>
+const FLAV={floral:['🌸','Floral'],smoky:['🍂','Smoky'],sweet:['🍯','Sweet'],bitter:['🍵','Bitter']};
+const DECK=[['Jasmine Pearls','floral',1,3],['Rose Oolong','floral',2,5],['Osmanthus Cake','floral',2,4],['Smoked Lapsang','smoky',2,5],['Charcoal Bun','smoky',1,3],['Pine Resin Tea','smoky',3,7],['Honey Amber','sweet',1,3],['Candied Plum','sweet',2,5],['Golden Syrup Tart','sweet',3,7],['Bitter Melon Brew','bitter',1,3],['Aged Pu-erh','bitter',2,5],['Wormwood Cup','bitter',3,8],['Copper Kettle','tool',1,0],['Paper Lantern','tool',2,0],['Moonstone Cup','tool',2,0]];
+let S;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){document.getElementById('title').style.display='none';document.querySelector('.moon').style.display='none';document.getElementById('game').style.display='block';
+S={night:1,score:0,stam:5,deck:shuffle(DECK.concat(DECK).map(c=>[...c])),hand:[],tray:[],lastFlav:null,combo:0};
+newNight();draw(5);render('The Moon drifts in. “Something floral, dear.”')}
+function newNight(){const f=['floral','smoky','sweet','bitter'][(S.night*2+1)%4];S.want=f;S.need=10+S.night*6;S.sat=0;S.heat=3;S.tray=[];S.lastFlav=null;S.combo=0}
+function draw(n){for(let i=0;i<n&&S.hand.length<5;i++){if(!S.deck.length)S.deck=shuffle(DECK.concat(DECK).map(c=>[...c]));S.hand.push(S.deck.pop())}}
+function render(msg){document.getElementById('night').textContent='Night '+S.night+' / 3';
+document.getElementById('score').textContent='Score '+S.score;
+document.getElementById('heat').textContent='🔥 Water Heat '+S.heat;
+document.getElementById('stam').textContent='Stamina '+'❤'.repeat(Math.max(0,S.stam));
+document.getElementById('opp').innerHTML='<div></div>'.repeat(4);
+document.getElementById('orderTitle').textContent='The Moon orders: '+FLAV[S.want][1]+' '+FLAV[S.want][0];
+document.getElementById('orderText').textContent='Serve '+FLAV[S.want][1]+' cards to fill Satisfaction. Same-flavour chains add combo. Tools restore Heat / Stamina.';
+document.getElementById('satBar').style.width=Math.min(100,S.sat/S.need*100)+'%';
+document.getElementById('satText').textContent='Satisfaction '+S.sat+' / '+S.need+(S.combo>1?' · Combo ×'+S.combo+'!':'');
+document.getElementById('msg').textContent=msg||'';
+const t=document.getElementById('table');
+t.innerHTML=S.tray.length?S.tray.map(c=>cardHTML(c,false)).join(''):'<span class="empty">— your tea tray is empty, play a card —</span>';
+document.getElementById('hand').innerHTML=S.hand.map((c,i)=>cardHTML(c,true,i)).join('')}
+function cardHTML(c,click,i){const art=c[1]==='tool'?'🫖':FLAV[c[1]][0];
+return `<div class="card ${c[1]}" ${click?`onclick="play(${i})"`:''}><span class="cost">${c[2]}</span><span class="val">${c[3]||''}</span><div class="art">${art}</div><h3>${c[0]}</h3><p>${c[1]==='tool'?'Tool · restore':FLAV[c[1]][1]+' · serve +'+c[3]}${click?' · key '+(i+1):''}</p></div>`}
+let AC;function beep(f){try{AC=AC||new(window.AudioContext||webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.35);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.35)}catch(e){}}
+function play(i){const c=S.hand[i];if(!c)return;if(c[2]>S.heat){render('Not enough Water Heat — end the turn to reboil.');return}
+S.heat-=c[2];S.hand.splice(i,1);S.tray.push(c);beep(520+c[3]*40);
+let msg;
+if(c[1]==='tool'){if(c[0]==='Copper Kettle'){S.heat+=3;msg='The kettle sings: +3 Heat.'}else if(c[0]==='Paper Lantern'){S.stam=Math.min(5,S.stam+1);msg='Lantern light restores +1 Stamina.'}else{S.sat+=3;msg='Moonstone Cup: +3 Satisfaction.'}}
+else{S.combo=(S.lastFlav===c[1])?S.combo+1:1;S.lastFlav=c[1];
+let gain=c[1]===S.want?c[3]+(S.combo-1)*2:Math.ceil(c[3]/3);
+S.sat+=gain;S.score+=gain*10;msg=(c[1]===S.want?'Perfect match! +':'Off-flavour… +')+gain+' Satisfaction'+(S.combo>1?' (combo ×'+S.combo+')':'')+'.'}
+draw(1);
+if(S.sat>=S.need){S.score+=S.night*100;
+if(S.night>=3)return finish(true);
+S.night++;newNight();render('Night complete! The Moon smiles and orders anew.');beep(880);return}
+render(msg)}
+function endTurn(){const storms=[['Night Wind','🌬️',1],['Cold Rain','🌧️',1],['Frost Window','❄️',2]];
+const st=storms[Math.min(2,S.night-1)];S.stam-=st[2];S.heat=3+S.night-1;S.tray=[];S.lastFlav=null;S.combo=0;draw(2);beep(220);
+if(S.stam<=0)return finish(false);
+render('The Moon plays '+st[0]+' '+st[1]+' — Stamina -'+st[2]+'. The kettle reboils.')}
+function discard(){if(!S.hand.length)return;S.hand.shift();draw(1);render('You quietly swap a card.')}
+function finish(win){document.getElementById('game').style.display='none';const e=document.getElementById('end');e.style.display='block';
+document.getElementById('endTitle').textContent=win?'🌕 The Moon is Delighted!':'🌑 The Teahouse Goes Dark';
+document.getElementById('stars').textContent=win?(S.stam>=4?'★★★':S.stam>=2?'★★☆':'★☆☆'):'☆☆☆';
+document.getElementById('endText').textContent=(win?'Three nights served. Final score ':'Out of stamina on night '+S.night+'. Score ')+S.score+'. '+(win?'She leaves a paper moon on the counter.':'The Moon drifts away thirsty…')}
+document.addEventListener('keydown',e=>{if(!S)return;const k=e.key.toLowerCase();
+if(k>='1'&&k<='5')play(+k-1);else if(k==='e')endTurn();else if(k==='d')discard()});
+const q=new URLSearchParams(location.search).get('shot');
+if(q&&q!=='1'){start();
+if(q==='2'){play(0);play(0)}
+if(q==='3'){S.night=3;S.stam=4;S.score=860;finish(true)}
+if(q==='4'){S.night=2;S.score=340;finish(false)}}
+</script></body></html>
